@@ -16,6 +16,5 @@ namespace ConsoleApp4.Models
 
         public virtual ICollection<HousePoint> HousePoints { get; set; } = new List<HousePoint>();
         public Wand Wand { get; set; }
-        public int PowerLevel { get; set; }
     }
 }

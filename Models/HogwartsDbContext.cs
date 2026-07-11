@@ -84,6 +84,7 @@ namespace ConsoleApp4.Models {
                 entity.ToView("vw_WizardWands");
             });
             OnModelCreatingPartial(modelBuilder);
+
         }
 
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);

@@ -6,23 +6,29 @@ using System.Text;
 
 class Program
 {
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
         Console.InputEncoding = Encoding.UTF8;
-        var context = new HogwartsDbContext();
-        try
+        using (var context = new HogwartsDbContext())
         {
-            var wandsViewData = context.WizardWands.ToList();
-            foreach (var item in wandsViewData)
+            var house = "Грифіндор";
+            var wizards = await context.Wizards
+                .FromSqlRaw("EXEC sp_GetWizardsByHouse @House = {0}", house)
+                .ToListAsync();
+            Console.WriteLine($"Wizards of the house {house}:");
+
+            if (wizards.Count == 0)
             {
-             
-                Console.WriteLine($"Wizard: {item.Name}, House: {item.House}, Material: {item.CoreMaterial}");
+                Console.WriteLine("Here is studying no one.");
+            }
+            else
+            {
+                foreach (var wizard in wizards)
+                {
+                    Console.WriteLine($"- {wizard.Name}");
+                }
             }
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error of View: {ex.Message}");
-        }
     }
-    }
+}

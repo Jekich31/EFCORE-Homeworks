@@ -1,7 +1,9 @@
-﻿CREATE VIEW vw_WizardWands AS
-SELECT 
-    w.Name, 
-    w.House, 
-    wd.CoreMaterial
-FROM Wizards w
-JOIN Wands wd ON w.WizardId = wd.WizardID;
+﻿USE HogwartsDB;
+GO
+CREATE PROCEDURE sp_GetWizardsByHouse
+    @House NVARCHAR(20)
+AS
+BEGIN
+    SELECT * FROM Wizards 
+    WHERE House = @House;
+END;

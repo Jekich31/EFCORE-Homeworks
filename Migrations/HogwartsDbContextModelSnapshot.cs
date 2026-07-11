@@ -132,13 +132,29 @@ namespace ConsoleApp4.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<int>("PowerLevel")
-                        .HasColumnType("int");
-
                     b.HasKey("WizardId")
                         .HasName("PK__Wizards__EB46AA852B9B7841");
 
                     b.ToTable("Wizards");
+                });
+
+            modelBuilder.Entity("ConsoleApp4.Models.WizardWandInfo", b =>
+                {
+                    b.Property<string>("CoreMaterial")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("House")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.ToTable((string)null);
+
+                    b.ToView("vw_WizardWands", (string)null);
                 });
 
             modelBuilder.Entity("ConsoleApp4.Models.HousePoint", b =>

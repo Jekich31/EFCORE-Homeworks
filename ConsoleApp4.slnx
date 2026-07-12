@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../TEST_Wizard/TEST_Wizard.csproj" Id="4e9b46cf-2847-4dc5-8857-22a5933795f3" />
+  <Project Path="ConsoleApp4.csproj" />
+</Solution>
